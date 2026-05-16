@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free CGPA Calculator - Calculate your Cumulative Grade Point Average from multiple semester GPAs instantly. No signup needed.">
+<title>CGPA Calculator - Student Tools Hub</title>
+<link rel="stylesheet" href="../style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1817967356156704" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<nav>
+  <div class="logo">📚 StudentTools</div>
+  <div class="nav-links">
+    <a href="../index.html">Home</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../pages/about.html">About</a>
+    <a href="../pages/contact.html">Contact</a>
+    <a href="../pages/privacy.html">Privacy</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; CGPA Calculator</div>
+
+  <div class="calc-card">
+    <h1>🎓 CGPA Calculator</h1>
+    <p class="tool-desc">Enter your GPA for each semester below and click Calculate to find your Cumulative Grade Point Average.</p>
+    <div class="input-group">
+      <input id="g1" placeholder="Semester 1 GPA (e.g. 3.5)" type="number" step="0.01" min="0" max="4">
+      <input id="g2" placeholder="Semester 2 GPA (e.g. 3.7)" type="number" step="0.01" min="0" max="4">
+      <input id="g3" placeholder="Semester 3 GPA (e.g. 3.2)" type="number" step="0.01" min="0" max="4">
+      <input id="g4" placeholder="Semester 4 GPA (optional)" type="number" step="0.01" min="0" max="4">
+      <input id="g5" placeholder="Semester 5 GPA (optional)" type="number" step="0.01" min="0" max="4">
+      <input id="g6" placeholder="Semester 6 GPA (optional)" type="number" step="0.01" min="0" max="4">
+    </div>
+    <button onclick="calc()">Calculate CGPA</button>
+    <div id="res" class="result-box" style="display:none;"></div>
+    <button onclick="reset()" class="btn-secondary" style="margin-top:10px;">Reset</button>
+  </div>
+
+  <div class="ad-space"><!-- AdSense Ad Unit --></div>
+
+  <div class="content-card">
+    <h2>What is CGPA?</h2>
+    <p>CGPA stands for <strong>Cumulative Grade Point Average</strong>. It is a standardized way to measure a student's overall academic performance across all completed semesters or academic terms. Unlike a single-semester GPA, the CGPA reflects your consistent academic achievement over the entire course of your degree program.</p>
+    <p>CGPA is widely used in educational institutions in Pakistan, India, Bangladesh, and many other countries. It is also recognized internationally for graduate admissions, scholarship applications, and job placements.</p>
+
+    <h2>How is CGPA Calculated?</h2>
+    <p>The most common method for calculating CGPA is to take the average of all your semester GPAs:</p>
+    <div class="formula-box">
+      <strong>CGPA = Sum of all Semester GPAs ÷ Number of Semesters</strong>
+    </div>
+    <p>For example, if you completed 3 semesters with GPAs of 3.5, 3.8, and 3.2, your CGPA would be:</p>
+    <div class="formula-box">(3.5 + 3.8 + 3.2) ÷ 3 = <strong>3.50</strong></div>
+    <p>Some universities use a credit-weighted method, where each semester GPA is weighted by the number of credit hours in that semester. Always check your institution's specific policy.</p>
+
+    <h2>CGPA Grading Scale</h2>
+    <table class="grade-table">
+      <thead><tr><th>CGPA Range</th><th>Grade</th><th>Performance</th></tr></thead>
+      <tbody>
+        <tr><td>3.5 – 4.0</td><td>A / A+</td><td>Excellent / Distinction</td></tr>
+        <tr><td>3.0 – 3.49</td><td>B+</td><td>Very Good</td></tr>
+        <tr><td>2.5 – 2.99</td><td>B</td><td>Good</td></tr>
+        <tr><td>2.0 – 2.49</td><td>C+</td><td>Above Average</td></tr>
+        <tr><td>1.5 – 1.99</td><td>C</td><td>Average</td></tr>
+        <tr><td>Below 1.5</td><td>D / F</td><td>Below Average / Fail</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Tips to Improve Your CGPA</h2>
+    <ul>
+      <li><strong>Attend all lectures</strong> — regular attendance is directly linked to better grades</li>
+      <li><strong>Complete assignments on time</strong> — late submissions often carry grade penalties</li>
+      <li><strong>Form study groups</strong> — collaborative learning reinforces understanding</li>
+      <li><strong>Review past papers</strong> — practice with previous exams improves exam performance</li>
+      <li><strong>Seek help early</strong> — consult professors or tutors before issues snowball</li>
+      <li><strong>Prioritize weak subjects</strong> — allocate more study time where you struggle most</li>
+    </ul>
+  </div>
+
+  <div class="ad-space"><!-- AdSense Ad Unit --></div>
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h3>📚 Student Tools Hub</h3>
+      <p>Free online academic tools designed to help students succeed.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="../index.html">Home</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../pages/about.html">About</a>
+      <a href="../pages/contact.html">Contact</a>
+      <a href="../pages/privacy.html">Privacy Policy</a>
+      <a href="../pages/disclaimer.html">Disclaimer</a>
+    </div>
+    <div class="footer-section">
+      <h3>Other Tools</h3>
+      <a href="percentage.html">Percentage Calculator</a>
+      <a href="age.html">Age Calculator</a>
+      <a href="word.html">Word Counter</a>
+      <a href="password.html">Password Generator</a>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 Student Tools Hub &mdash; All Rights Reserved</div>
+</footer>
+
+<script>
+function calc(){
+  let vals = ['g1','g2','g3','g4','g5','g6'].map(id => parseFloat(document.getElementById(id).value)).filter(v => !isNaN(v) && v >= 0);
+  if(vals.length === 0){ alert('Please enter at least one semester GPA.'); return; }
+  let cgpa = (vals.reduce((a,b) => a+b, 0) / vals.length).toFixed(2);
+  let grade = cgpa >= 3.5 ? 'Excellent (A/A+)' : cgpa >= 3.0 ? 'Very Good (B+)' : cgpa >= 2.5 ? 'Good (B)' : cgpa >= 2.0 ? 'Above Average (C+)' : cgpa >= 1.5 ? 'Average (C)' : 'Below Average';
+  let el = document.getElementById('res');
+  el.style.display = 'block';
+  el.innerHTML = '<div class="result-main">Your CGPA: <strong>' + cgpa + '</strong> / 4.0</div><div class="result-sub">Based on ' + vals.length + ' semester(s) &mdash; ' + grade + '</div>';
+}
+function reset(){
+  ['g1','g2','g3','g4','g5','g6'].forEach(id => document.getElementById(id).value = '');
+  let el = document.getElementById('res');
+  el.style.display = 'none';
+}
+</script>
+</body>
+</html>

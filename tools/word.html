@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free Word Counter Tool - Count words, characters, sentences, and paragraphs in your text instantly. Perfect for essays, assignments, and articles.">
+<title>Word Counter - Student Tools Hub</title>
+<link rel="stylesheet" href="../style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1817967356156704" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav>
+  <div class="logo">📚 StudentTools</div>
+  <div class="nav-links">
+    <a href="../index.html">Home</a><a href="../blog.html">Blog</a>
+    <a href="../pages/about.html">About</a><a href="../pages/contact.html">Contact</a>
+    <a href="../pages/privacy.html">Privacy</a>
+  </div>
+</nav>
+<div class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Word Counter</div>
+  <div class="calc-card">
+    <h1>📝 Word Counter</h1>
+    <p class="tool-desc">Paste or type your text below. The counter updates automatically as you type.</p>
+    <div class="input-group">
+      <textarea id="text" placeholder="Paste your text here..." oninput="liveCount()" rows="6" style="width:100%;max-width:600px;resize:vertical;"></textarea>
+    </div>
+    <div id="live-stats" class="live-stats">
+      <span>Words: <strong id="wc">0</strong></span>
+      <span>Characters: <strong id="cc">0</strong></span>
+      <span>Sentences: <strong id="sc">0</strong></span>
+      <span>Paragraphs: <strong id="pc">0</strong></span>
+    </div>
+    <button onclick="clearText()" class="btn-secondary" style="margin-top:10px;">Clear Text</button>
+  </div>
+
+  <div class="ad-space"><!-- AdSense Ad Unit --></div>
+
+  <div class="content-card">
+    <h2>Why Use a Word Counter?</h2>
+    <p>Word count limits are a common requirement in academic and professional writing. Staying within the required range shows you can follow instructions and communicate concisely. Here are situations where a word counter is essential:</p>
+    <ul>
+      <li><strong>University Essays</strong> — most assignments specify a word count range (e.g. 1,000–1,500 words)</li>
+      <li><strong>Research Papers</strong> — journals and conferences have strict word or page limits</li>
+      <li><strong>Scholarship Applications</strong> — personal statements often have a maximum word count</li>
+      <li><strong>Job Applications</strong> — cover letters and statements of purpose should stay concise</li>
+      <li><strong>Social Media</strong> — platforms like Twitter/X have character limits</li>
+      <li><strong>SEO Content</strong> — web articles often target specific word counts for search ranking</li>
+    </ul>
+
+    <h2>Recommended Word Counts by Document Type</h2>
+    <table class="grade-table">
+      <thead><tr><th>Document Type</th><th>Typical Word Count</th></tr></thead>
+      <tbody>
+        <tr><td>Short Essay / Assignment</td><td>500 – 1,000 words</td></tr>
+        <tr><td>Standard Essay</td><td>1,000 – 2,500 words</td></tr>
+        <tr><td>Research Paper</td><td>3,000 – 8,000 words</td></tr>
+        <tr><td>Thesis / Dissertation</td><td>15,000 – 80,000 words</td></tr>
+        <tr><td>Personal Statement (University)</td><td>500 – 650 words</td></tr>
+        <tr><td>Cover Letter</td><td>250 – 400 words</td></tr>
+        <tr><td>Blog Post</td><td>1,000 – 2,000 words</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Tips for Staying Within Word Limits</h2>
+    <ul>
+      <li><strong>Plan before you write</strong> — outline your main points to avoid going off-topic</li>
+      <li><strong>Use active voice</strong> — active sentences are shorter and more direct</li>
+      <li><strong>Cut filler words</strong> — words like "very," "really," and "just" add length without meaning</li>
+      <li><strong>Avoid repetition</strong> — make each sentence add new information</li>
+      <li><strong>Read aloud</strong> — this helps identify wordy or awkward phrasing</li>
+    </ul>
+  </div>
+  <div class="ad-space"><!-- AdSense Ad Unit --></div>
+</div>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section"><h3>📚 Student Tools Hub</h3><p>Free online academic tools designed to help students succeed.</p></div>
+    <div class="footer-section"><h3>Quick Links</h3><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../pages/about.html">About</a><a href="../pages/privacy.html">Privacy Policy</a></div>
+    <div class="footer-section"><h3>Other Tools</h3><a href="cgpa.html">CGPA Calculator</a><a href="percentage.html">Percentage Calculator</a><a href="age.html">Age Calculator</a><a href="password.html">Password Generator</a></div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 Student Tools Hub &mdash; All Rights Reserved</div>
+</footer>
+<script>
+function liveCount(){
+  let txt=document.getElementById('text').value;
+  let words=txt.trim()?txt.trim().split(/\s+/).length:0;
+  let chars=txt.length;
+  let sentences=txt.trim()?txt.split(/[.!?]+/).filter(s=>s.trim().length>0).length:0;
+  let paras=txt.trim()?txt.split(/\n\s*\n/).filter(p=>p.trim().length>0).length:0;
+  document.getElementById('wc').textContent=words;
+  document.getElementById('cc').textContent=chars;
+  document.getElementById('sc').textContent=sentences;
+  document.getElementById('pc').textContent=paras||1;
+}
+function clearText(){document.getElementById('text').value='';liveCount();}
+</script>
+</body>
+</html>

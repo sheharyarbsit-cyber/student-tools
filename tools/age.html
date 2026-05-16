@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free Age Calculator - Calculate your exact age in years, months, and days from your date of birth. Useful for students, job applications, and official documents.">
+<title>Age Calculator - Student Tools Hub</title>
+<link rel="stylesheet" href="../style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1817967356156704" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav>
+  <div class="logo">📚 StudentTools</div>
+  <div class="nav-links">
+    <a href="../index.html">Home</a><a href="../blog.html">Blog</a>
+    <a href="../pages/about.html">About</a><a href="../pages/contact.html">Contact</a>
+    <a href="../pages/privacy.html">Privacy</a>
+  </div>
+</nav>
+<div class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Age Calculator</div>
+  <div class="calc-card">
+    <h1>🎂 Age Calculator</h1>
+    <p class="tool-desc">Enter your date of birth to calculate your exact age in years, months, and days.</p>
+    <div class="input-group">
+      <label for="dob" style="color:#94a3b8;font-size:14px;">Date of Birth</label>
+      <input type="date" id="dob">
+    </div>
+    <button onclick="calc()">Calculate Age</button>
+    <div id="res" class="result-box" style="display:none;"></div>
+    <button onclick="reset()" class="btn-secondary" style="margin-top:10px;">Reset</button>
+  </div>
+
+  <div class="ad-space"><!-- AdSense Ad Unit --></div>
+
+  <div class="content-card">
+    <h2>Why Use an Age Calculator?</h2>
+    <p>Calculating your exact age seems simple, but knowing your age down to the months and days can be important in several situations:</p>
+    <ul>
+      <li><strong>Job Applications</strong> — many government jobs have age limits (e.g. under 30 years), and exact age matters when deadlines are close</li>
+      <li><strong>University Admissions</strong> — some programs have minimum or maximum age requirements</li>
+      <li><strong>Scholarship Forms</strong> — scholarship applications often ask for your exact age at the time of application</li>
+      <li><strong>Official Documents</strong> — forms, affidavits, and legal documents may require precise age</li>
+      <li><strong>Medical Records</strong> — healthcare forms often require age in years and months</li>
+      <li><strong>Travel &amp; Visas</strong> — certain visa categories depend on whether the applicant is below a specific age</li>
+    </ul>
+
+    <h2>How Age is Calculated</h2>
+    <p>Age is calculated as the difference between today's date and your date of birth. The result is broken down into:</p>
+    <ul>
+      <li><strong>Years</strong> — the number of complete calendar years since your birth</li>
+      <li><strong>Months</strong> — the remaining complete months after the full years are counted</li>
+      <li><strong>Days</strong> — the remaining days after full months are counted</li>
+    </ul>
+    <p>For example, if you were born on March 15, 2000, and today is May 16, 2026, your age is 26 years, 2 months, and 1 day.</p>
+
+    <h2>Age Limits for Common Pakistani Exams &amp; Jobs</h2>
+    <table class="grade-table">
+      <thead><tr><th>Opportunity</th><th>Typical Age Limit</th></tr></thead>
+      <tbody>
+        <tr><td>CSS (Central Superior Services)</td><td>21 – 30 years</td></tr>
+        <tr><td>Pakistan Army Officer Cadet</td><td>17 – 22 years</td></tr>
+        <tr><td>Federal Government Jobs (BPS-1 to 15)</td><td>18 – 25 years</td></tr>
+        <tr><td>Federal Government Jobs (BPS-16 and above)</td><td>18 – 30 years</td></tr>
+        <tr><td>Provincial Civil Services</td><td>21 – 28 years</td></tr>
+      </tbody>
+    </table>
+    <p><em>Note: Age limits vary and may be relaxed for certain categories. Always verify with the official source.</em></p>
+  </div>
+  <div class="ad-space"><!-- AdSense Ad Unit --></div>
+</div>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section"><h3>📚 Student Tools Hub</h3><p>Free online academic tools designed to help students succeed.</p></div>
+    <div class="footer-section"><h3>Quick Links</h3><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../pages/about.html">About</a><a href="../pages/privacy.html">Privacy Policy</a></div>
+    <div class="footer-section"><h3>Other Tools</h3><a href="cgpa.html">CGPA Calculator</a><a href="percentage.html">Percentage Calculator</a><a href="word.html">Word Counter</a><a href="password.html">Password Generator</a></div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 Student Tools Hub &mdash; All Rights Reserved</div>
+</footer>
+<script>
+function calc(){
+  let dob=new Date(document.getElementById('dob').value);
+  if(!dob.getTime()){alert('Please select a valid date of birth.');return;}
+  let today=new Date();
+  if(dob>today){alert('Date of birth cannot be in the future.');return;}
+  let y=today.getFullYear()-dob.getFullYear();
+  let m=today.getMonth()-dob.getMonth();
+  let d=today.getDate()-dob.getDate();
+  if(d<0){m--;let pm=new Date(today.getFullYear(),today.getMonth(),0);d+=pm.getDate();}
+  if(m<0){y--;m+=12;}
+  let el=document.getElementById('res');
+  el.style.display='block';
+  el.innerHTML='<div class="result-main"><strong>'+y+' Years, '+m+' Months, '+d+' Days</strong></div><div class="result-sub">Date of Birth: '+dob.toDateString()+'</div>';
+}
+function reset(){document.getElementById('dob').value='';let el=document.getElementById('res');el.style.display='none';}
+</script>
+</body>
+</html>

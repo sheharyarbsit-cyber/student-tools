@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free Percentage Calculator - Calculate your exam percentage from obtained marks and total marks instantly. Ideal for students checking results and grades.">
+<title>Percentage Calculator - Student Tools Hub</title>
+<link rel="stylesheet" href="../style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1817967356156704" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav>
+  <div class="logo">📚 StudentTools</div>
+  <div class="nav-links">
+    <a href="../index.html">Home</a><a href="../blog.html">Blog</a>
+    <a href="../pages/about.html">About</a><a href="../pages/contact.html">Contact</a>
+    <a href="../pages/privacy.html">Privacy</a>
+  </div>
+</nav>
+<div class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Percentage Calculator</div>
+  <div class="calc-card">
+    <h1>📊 Percentage Calculator</h1>
+    <p class="tool-desc">Enter your obtained marks and total marks to calculate your percentage score instantly.</p>
+    <div class="input-group">
+      <input id="marks" placeholder="Obtained Marks (e.g. 85)" type="number" min="0">
+      <input id="total" placeholder="Total Marks (e.g. 100)" type="number" min="1">
+    </div>
+    <button onclick="calc()">Calculate Percentage</button>
+    <div id="res" class="result-box" style="display:none;"></div>
+    <button onclick="reset()" class="btn-secondary" style="margin-top:10px;">Reset</button>
+  </div>
+
+  <div class="ad-space"><!-- AdSense Ad Unit --></div>
+
+  <div class="content-card">
+    <h2>How to Calculate Percentage from Marks</h2>
+    <p>Calculating your percentage from exam marks is straightforward. The standard formula used worldwide is:</p>
+    <div class="formula-box"><strong>Percentage = (Obtained Marks ÷ Total Marks) × 100</strong></div>
+    <p>For example, if you scored 78 out of 100 marks, your percentage is:</p>
+    <div class="formula-box">(78 ÷ 100) × 100 = <strong>78.00%</strong></div>
+    <p>If you scored 450 out of 600 marks in your final exams:</p>
+    <div class="formula-box">(450 ÷ 600) × 100 = <strong>75.00%</strong></div>
+
+    <h2>Percentage to Grade Conversion</h2>
+    <table class="grade-table">
+      <thead><tr><th>Percentage</th><th>Grade</th><th>Remarks</th></tr></thead>
+      <tbody>
+        <tr><td>90% – 100%</td><td>A+</td><td>Outstanding</td></tr>
+        <tr><td>80% – 89%</td><td>A</td><td>Excellent</td></tr>
+        <tr><td>70% – 79%</td><td>B</td><td>Good</td></tr>
+        <tr><td>60% – 69%</td><td>C</td><td>Average</td></tr>
+        <tr><td>50% – 59%</td><td>D</td><td>Below Average</td></tr>
+        <tr><td>Below 50%</td><td>F</td><td>Fail</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Why Percentage Matters for Students</h2>
+    <p>Your exam percentage is used in many important academic and professional situations:</p>
+    <ul>
+      <li><strong>University Admissions</strong> — most universities in Pakistan and India require a minimum percentage (commonly 50%–60%) for undergraduate admissions</li>
+      <li><strong>Scholarship Applications</strong> — many scholarships have minimum percentage requirements, often 70% or higher</li>
+      <li><strong>Job Applications</strong> — employers frequently ask for your matric or intermediate percentage during job applications</li>
+      <li><strong>Government Exams</strong> — CSS, competitive exams, and government jobs often use percentage as a screening criterion</li>
+    </ul>
+
+    <h2>Common Percentage Questions Answered</h2>
+    <h3>What is a good percentage in matric (Grade 10)?</h3>
+    <p>In Pakistan, scoring above 80% in matric is considered excellent and puts you in a strong position for intermediate college admissions and merit scholarships.</p>
+    <h3>What is a passing percentage?</h3>
+    <p>Typically, a score of 33% to 50% is required to pass, depending on the board or institution. Always check your specific board's rules.</p>
+  </div>
+  <div class="ad-space"><!-- AdSense Ad Unit --></div>
+</div>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section"><h3>📚 Student Tools Hub</h3><p>Free online academic tools designed to help students succeed.</p></div>
+    <div class="footer-section"><h3>Quick Links</h3><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../pages/about.html">About</a><a href="../pages/privacy.html">Privacy Policy</a></div>
+    <div class="footer-section"><h3>Other Tools</h3><a href="cgpa.html">CGPA Calculator</a><a href="age.html">Age Calculator</a><a href="word.html">Word Counter</a><a href="password.html">Password Generator</a></div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 Student Tools Hub &mdash; All Rights Reserved</div>
+</footer>
+<script>
+function calc(){
+  let m=parseFloat(document.getElementById('marks').value);
+  let t=parseFloat(document.getElementById('total').value);
+  if(isNaN(m)||isNaN(t)||t<=0){alert('Please enter valid marks.');return;}
+  if(m>t){alert('Obtained marks cannot exceed total marks.');return;}
+  let p=((m/t)*100).toFixed(2);
+  let grade=p>=90?'A+ (Outstanding)':p>=80?'A (Excellent)':p>=70?'B (Good)':p>=60?'C (Average)':p>=50?'D (Below Average)':'F (Fail)';
+  let el=document.getElementById('res');
+  el.style.display='block';
+  el.innerHTML='<div class="result-main">Your Percentage: <strong>'+p+'%</strong></div><div class="result-sub">'+m+' out of '+t+' marks &mdash; Grade: '+grade+'</div>';
+}
+function reset(){document.getElementById('marks').value='';document.getElementById('total').value='';let el=document.getElementById('res');el.style.display='none';}
+</script>
+</body>
+</html>
